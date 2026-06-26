@@ -1,4 +1,3 @@
-"""Soft-voting ensemble (classification) and averaging ensemble (regression)."""
 
 import numpy as np
 
@@ -9,11 +8,6 @@ from src.xgboost_model import XGBoostPredictor
 
 
 class EnsemblePredictor:
-    """
-    Combines predictions from already-trained models by averaging their
-    class-probability outputs (soft voting). Each model can be assigned
-    a custom weight (e.g. weighted by walk-forward CV accuracy).
-    """
 
     def __init__(self, weights=None):
         self.rf = PredictorAgent()
@@ -29,12 +23,7 @@ class EnsemblePredictor:
         self.weights = {"rf": w(rf_acc), "xgb": w(xgb_acc), "lstm": w(lstm_acc)}
 
     def predict(self, tabular_features, df_for_lstm):
-        """
-        tabular_features: 2D array shaped (1, n_features) for RF/XGB.
-        df_for_lstm: full feature DataFrame for LSTM (needs sequence window).
 
-        Returns dict with per-model results and the ensemble result.
-        """
         results = {}
 
         rf_out = self.rf.predict(tabular_features)
@@ -71,7 +60,6 @@ class EnsemblePredictor:
 
 
 class EnsembleRegressor:
-    """Averages predicted log-returns from the three regressors."""
 
     def __init__(self, weights=None):
         self.rf = RFRegressorAgent()

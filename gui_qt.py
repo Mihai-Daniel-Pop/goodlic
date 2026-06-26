@@ -1,8 +1,4 @@
-"""
-Modern PyQt6 GUI for the stock prediction system.
 
-Run with:  python gui_qt.py
-"""
 
 import os
 import sys
@@ -36,122 +32,124 @@ from src.xgboost_model import XGBoostPredictor
 
 # ---------- Theme ----------
 
-DARK_QSS = """
+LIGHT_QSS = """
 * { font-family: 'Segoe UI', 'Helvetica Neue', sans-serif; font-size: 11pt; }
 
-QMainWindow, QWidget { background-color: #0f1419; color: #e6e6e6; }
+QMainWindow, QWidget { background-color: #f4f5f7; color: #1f2430; }
 
 QGroupBox {
-    border: 1px solid #2a3441;
+    border: 1px solid #dfe3ea;
     border-radius: 8px;
     margin-top: 14px;
     padding-top: 8px;
-    background-color: #151b23;
+    background-color: #ffffff;
     font-weight: 600;
 }
 QGroupBox::title {
     subcontrol-origin: margin;
     left: 12px;
     padding: 0 6px;
-    color: #7aa2f7;
+    color: #2f6fed;
 }
 
 QLineEdit, QDateEdit, QComboBox, QSpinBox, QTextEdit {
-    background-color: #1c2530;
-    border: 1px solid #2a3441;
+    background-color: #ffffff;
+    border: 1px solid #d6dae1;
     border-radius: 6px;
     padding: 6px 10px;
-    color: #e6e6e6;
-    selection-background-color: #3d59a1;
+    color: #1f2430;
+    selection-background-color: #cfe0ff;
+    selection-color: #1f2430;
 }
 QLineEdit:focus, QDateEdit:focus, QComboBox:focus, QSpinBox:focus, QTextEdit:focus {
-    border: 1px solid #7aa2f7;
+    border: 1px solid #2f6fed;
 }
 
 QComboBox::drop-down { border: none; width: 22px; }
 QComboBox QAbstractItemView {
-    background-color: #1c2530;
-    border: 1px solid #2a3441;
-    selection-background-color: #3d59a1;
-    color: #e6e6e6;
+    background-color: #ffffff;
+    border: 1px solid #d6dae1;
+    selection-background-color: #cfe0ff;
+    selection-color: #1f2430;
+    color: #1f2430;
 }
 
 QPushButton {
-    background-color: #2a3441;
-    border: 1px solid #2a3441;
+    background-color: #ffffff;
+    border: 1px solid #d6dae1;
     border-radius: 6px;
     padding: 8px 16px;
-    color: #e6e6e6;
+    color: #1f2430;
     font-weight: 600;
 }
-QPushButton:hover { background-color: #3a4757; }
-QPushButton:pressed { background-color: #4a5868; }
-QPushButton:disabled { background-color: #1a1f28; color: #555; }
+QPushButton:hover { background-color: #eef1f6; }
+QPushButton:pressed { background-color: #e2e7ef; }
+QPushButton:disabled { background-color: #f0f1f4; color: #a8b0bd; }
 
 QPushButton#primary {
-    background-color: #7aa2f7;
-    color: #0f1419;
-    border: 1px solid #7aa2f7;
+    background-color: #2f6fed;
+    color: #ffffff;
+    border: 1px solid #2f6fed;
 }
-QPushButton#primary:hover { background-color: #9bb8fa; }
-QPushButton#primary:pressed { background-color: #5b8def; }
+QPushButton#primary:hover { background-color: #1f5fe0; }
+QPushButton#primary:pressed { background-color: #1a52c8; }
 
-QPushButton#success { background-color: #9ece6a; color: #0f1419; border-color: #9ece6a; }
-QPushButton#success:hover { background-color: #b3e09a; }
+QPushButton#success { background-color: #1f9d57; color: #ffffff; border-color: #1f9d57; }
+QPushButton#success:hover { background-color: #18894b; }
 
 QCheckBox { spacing: 8px; }
-QCheckBox::indicator { width: 16px; height: 16px; border-radius: 4px; border: 1px solid #3a4757; background: #1c2530; }
-QCheckBox::indicator:checked { background-color: #7aa2f7; border: 1px solid #7aa2f7; }
+QCheckBox::indicator { width: 16px; height: 16px; border-radius: 4px; border: 1px solid #c2c8d2; background: #ffffff; }
+QCheckBox::indicator:checked { background-color: #2f6fed; border: 1px solid #2f6fed; }
 
-QTabWidget::pane { border: 1px solid #2a3441; border-radius: 8px; top: -1px; background: #151b23; }
+QTabWidget::pane { border: 1px solid #dfe3ea; border-radius: 8px; top: -1px; background: #ffffff; }
 QTabBar::tab {
-    background: #1c2530;
-    color: #a0aec0;
+    background: #e9ecf2;
+    color: #5a6472;
     padding: 8px 18px;
     border-top-left-radius: 6px;
     border-top-right-radius: 6px;
     margin-right: 2px;
 }
-QTabBar::tab:selected { background: #151b23; color: #7aa2f7; border-bottom: 2px solid #7aa2f7; }
-QTabBar::tab:hover:!selected { background: #232c39; }
+QTabBar::tab:selected { background: #ffffff; color: #2f6fed; border-bottom: 2px solid #2f6fed; }
+QTabBar::tab:hover:!selected { background: #f0f2f6; }
 
 QProgressBar {
-    border: 1px solid #2a3441;
+    border: 1px solid #d6dae1;
     border-radius: 6px;
-    background-color: #1c2530;
+    background-color: #eef1f6;
     text-align: center;
-    color: #e6e6e6;
+    color: #1f2430;
 }
-QProgressBar::chunk { background-color: #7aa2f7; border-radius: 5px; }
+QProgressBar::chunk { background-color: #2f6fed; border-radius: 5px; }
 
-QStatusBar { background-color: #0a0e13; color: #a0aec0; border-top: 1px solid #2a3441; }
+QStatusBar { background-color: #eceef2; color: #5a6472; border-top: 1px solid #dfe3ea; }
 
-QSplitter::handle { background-color: #2a3441; }
-QSplitter::handle:hover { background-color: #7aa2f7; }
+QSplitter::handle { background-color: #dfe3ea; }
+QSplitter::handle:hover { background-color: #2f6fed; }
 
-QLabel#cardTitle { color: #a0aec0; font-size: 10pt; font-weight: 600; letter-spacing: 1px; }
-QLabel#cardValueUp { color: #9ece6a; font-size: 22pt; font-weight: 700; }
-QLabel#cardValueDown { color: #f7768e; font-size: 22pt; font-weight: 700; }
-QLabel#cardValueNeutral { color: #e6e6e6; font-size: 22pt; font-weight: 700; }
-QLabel#cardSub { color: #a0aec0; font-size: 10pt; }
+QLabel#cardTitle { color: #5a6472; font-size: 10pt; font-weight: 600; letter-spacing: 1px; }
+QLabel#cardValueUp { color: #1f9d57; font-size: 22pt; font-weight: 700; }
+QLabel#cardValueDown { color: #d83a4a; font-size: 22pt; font-weight: 700; }
+QLabel#cardValueNeutral { color: #1f2430; font-size: 22pt; font-weight: 700; }
+QLabel#cardSub { color: #5a6472; font-size: 10pt; }
 
-QLabel#bigHeading { color: #e6e6e6; font-size: 18pt; font-weight: 700; }
-QLabel#subHeading { color: #7aa2f7; font-size: 11pt; font-weight: 600; }
+QLabel#bigHeading { color: #1f2430; font-size: 18pt; font-weight: 700; }
+QLabel#subHeading { color: #2f6fed; font-size: 11pt; font-weight: 600; }
 """
 
 
-def apply_mpl_dark():
+def apply_mpl_light():
     plt.rcParams.update({
-        "figure.facecolor": "#151b23",
-        "axes.facecolor": "#151b23",
-        "axes.edgecolor": "#2a3441",
-        "axes.labelcolor": "#a0aec0",
-        "axes.titlecolor": "#e6e6e6",
-        "xtick.color": "#a0aec0",
-        "ytick.color": "#a0aec0",
-        "grid.color": "#2a3441",
-        "grid.alpha": 0.5,
-        "text.color": "#e6e6e6",
+        "figure.facecolor": "#ffffff",
+        "axes.facecolor": "#ffffff",
+        "axes.edgecolor": "#c9ced6",
+        "axes.labelcolor": "#1f2430",
+        "axes.titlecolor": "#1f2430",
+        "xtick.color": "#5a6472",
+        "ytick.color": "#5a6472",
+        "grid.color": "#e5e8ee",
+        "grid.alpha": 0.9,
+        "text.color": "#1f2430",
         "axes.grid": True,
         "axes.spines.top": False,
         "axes.spines.right": False,
@@ -368,7 +366,7 @@ class PredictionCard(QFrame):
         super().__init__()
         self.setFrameShape(QFrame.Shape.StyledPanel)
         self.setStyleSheet(
-            "QFrame { background-color: #1c2530; border: 1px solid #2a3441;"
+            "QFrame { background-color: #ffffff; border: 1px solid #e2e6ed;"
             " border-radius: 10px; padding: 10px; }"
         )
         self.setMinimumWidth(180)
@@ -423,7 +421,7 @@ class PredictionCard(QFrame):
 class MplWidget(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.figure = Figure(facecolor="#151b23")
+        self.figure = Figure(facecolor="#ffffff")
         self.canvas = FigureCanvas(self.figure)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -530,7 +528,7 @@ class MainWindow(QMainWindow):
         sb_layout.addStretch()
 
         legend = QLabel(
-            "<small style='color:#a0aec0'>"
+            "<small style='color:#5a6472'>"
             "<b>Tips</b><br>"
             "• Use 1y+ of data for stable training.<br>"
             "• 'Ensemble' soft-votes all three models.<br>"
@@ -715,17 +713,17 @@ class MainWindow(QMainWindow):
             return
 
         up_probs = [results["models"][n]["proba"][1] * 100 for n in names]
-        colors = ["#9ece6a" if p >= 50 else "#f7768e" for p in up_probs]
+        colors = ["#1f9d57" if p >= 50 else "#d83a4a" for p in up_probs]
 
-        bars = ax.barh(names, up_probs, color=colors, edgecolor="#2a3441")
-        ax.axvline(50, color="#7aa2f7", linestyle="--", linewidth=1, alpha=0.6)
+        bars = ax.barh(names, up_probs, color=colors, edgecolor="#ffffff")
+        ax.axvline(50, color="#2f6fed", linestyle="--", linewidth=1, alpha=0.7)
         ax.set_xlim(0, 100)
         ax.set_xlabel("P(UP) %")
         ax.set_title("Probability of upward move — per model")
 
         for bar, p in zip(bars, up_probs):
             ax.text(min(p + 2, 96), bar.get_y() + bar.get_height() / 2,
-                    f"{p:.1f}%", va="center", color="#e6e6e6", fontweight="bold")
+                    f"{p:.1f}%", va="center", color="#1f2430", fontweight="bold")
 
         fig.tight_layout()
         self.proba_widget.canvas.draw()
@@ -741,9 +739,9 @@ class MainWindow(QMainWindow):
             return
 
         pcts = [(np.exp(results["models"][n]["pred_return"]) - 1) * 100 for n in names]
-        colors = ["#9ece6a" if p >= 0 else "#f7768e" for p in pcts]
-        bars = ax.barh(names, pcts, color=colors, edgecolor="#2a3441")
-        ax.axvline(0, color="#7aa2f7", linestyle="--", linewidth=1, alpha=0.6)
+        colors = ["#1f9d57" if p >= 0 else "#d83a4a" for p in pcts]
+        bars = ax.barh(names, pcts, color=colors, edgecolor="#ffffff")
+        ax.axvline(0, color="#2f6fed", linestyle="--", linewidth=1, alpha=0.7)
         ax.set_xlabel("Predicted next-day return (%)")
         ax.set_title("Predicted next-day return — per model")
 
@@ -752,7 +750,7 @@ class MainWindow(QMainWindow):
             ha = "left" if p >= 0 else "right"
             ax.text(p + offset, bar.get_y() + bar.get_height() / 2,
                     f"{p:+.2f}%", va="center", ha=ha,
-                    color="#e6e6e6", fontweight="bold")
+                    color="#1f2430", fontweight="bold")
 
         fig.tight_layout()
         self.proba_widget.canvas.draw()
@@ -762,17 +760,17 @@ class MainWindow(QMainWindow):
         fig.clear()
         ax = fig.add_subplot(111)
 
-        ax.plot(df.index, df["Close"], color="#7aa2f7", linewidth=1.5, label="Close")
+        ax.plot(df.index, df["Close"], color="#2f6fed", linewidth=1.5, label="Close")
 
         if "Close" in df.columns:
             sma20 = df["Close"].rolling(20).mean()
             sma50 = df["Close"].rolling(50).mean()
-            ax.plot(df.index, sma20, color="#e0af68", linewidth=1, alpha=0.8, label="SMA 20")
-            ax.plot(df.index, sma50, color="#bb9af7", linewidth=1, alpha=0.8, label="SMA 50")
+            ax.plot(df.index, sma20, color="#d9820a", linewidth=1, alpha=0.9, label="SMA 20")
+            ax.plot(df.index, sma50, color="#7c5cdc", linewidth=1, alpha=0.9, label="SMA 50")
 
         ax.set_title(f"{ticker}  —  Price & moving averages")
         ax.set_ylabel("Price")
-        ax.legend(loc="upper left", facecolor="#1c2530", edgecolor="#2a3441")
+        ax.legend(loc="upper left", facecolor="#ffffff", edgecolor="#d6dae1")
         fig.autofmt_xdate()
         fig.tight_layout()
         self.price_widget.canvas.draw()
@@ -787,14 +785,14 @@ class MainWindow(QMainWindow):
         x = np.arange(n_folds)
         width = 0.35
 
-        colors = {"Random Forest": "#9ece6a", "XGBoost": "#7aa2f7", "LSTM": "#bb9af7"}
+        colors = {"Random Forest": "#1f9d57", "XGBoost": "#2f6fed", "LSTM": "#7c5cdc"}
         for i, name in enumerate(models):
             scores = wf[name]
             ax.bar(x + (i - len(models) / 2 + 0.5) * width, scores, width,
                    label=f"{name} (mean {np.mean(scores):.3f})",
-                   color=colors.get(name, "#a0aec0"), edgecolor="#0f1419")
+                   color=colors.get(name, "#8a93a3"), edgecolor="#ffffff")
 
-        ax.axhline(0.5, color="#f7768e", linestyle="--", linewidth=1, label="Random baseline")
+        ax.axhline(0.5, color="#d83a4a", linestyle="--", linewidth=1, label="Random baseline")
         ax.set_xticks(x)
         ax.set_xticklabels([f"Fold {i+1}" for i in range(n_folds)])
         ax.set_ylabel("Directional accuracy" if mode == "Regression" else "Accuracy")
@@ -802,7 +800,7 @@ class MainWindow(QMainWindow):
         title = ("Walk-forward CV — directional accuracy (regression)"
                  if mode == "Regression" else "Walk-forward cross-validation")
         ax.set_title(title)
-        ax.legend(loc="lower right", facecolor="#1c2530", edgecolor="#2a3441")
+        ax.legend(loc="lower right", facecolor="#ffffff", edgecolor="#d6dae1")
         fig.tight_layout()
         self.wf_widget.canvas.draw()
 
@@ -817,7 +815,7 @@ class MainWindow(QMainWindow):
             ax = fig.add_subplot(111)
             ax.text(0.5, 0.5, "No feature importances available.\n"
                     "Train Random Forest or XGBoost first.",
-                    ha="center", va="center", color="#a0aec0")
+                    ha="center", va="center", color="#5a6472")
             ax.set_axis_off()
             self.fi_widget.canvas.draw()
             return
@@ -834,7 +832,7 @@ class MainWindow(QMainWindow):
             ax.barh(
                 [feature_names[i] for i in top][::-1],
                 [imp[i] for i in top][::-1],
-                color="#7aa2f7", edgecolor="#2a3441",
+                color="#2f6fed", edgecolor="#ffffff",
             )
             ax.set_title(f"{name} — top 12")
             idx += 1
@@ -843,24 +841,26 @@ class MainWindow(QMainWindow):
 
 
 def main():
-    apply_mpl_dark()
+    apply_mpl_light()
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
 
     # extra palette so native dialogs match
     palette = QPalette()
-    palette.setColor(QPalette.ColorRole.Window, QColor("#0f1419"))
-    palette.setColor(QPalette.ColorRole.WindowText, QColor("#e6e6e6"))
-    palette.setColor(QPalette.ColorRole.Base, QColor("#1c2530"))
-    palette.setColor(QPalette.ColorRole.AlternateBase, QColor("#151b23"))
-    palette.setColor(QPalette.ColorRole.Text, QColor("#e6e6e6"))
-    palette.setColor(QPalette.ColorRole.Button, QColor("#2a3441"))
-    palette.setColor(QPalette.ColorRole.ButtonText, QColor("#e6e6e6"))
-    palette.setColor(QPalette.ColorRole.Highlight, QColor("#7aa2f7"))
-    palette.setColor(QPalette.ColorRole.HighlightedText, QColor("#0f1419"))
+    palette.setColor(QPalette.ColorRole.Window, QColor("#f4f5f7"))
+    palette.setColor(QPalette.ColorRole.WindowText, QColor("#1f2430"))
+    palette.setColor(QPalette.ColorRole.Base, QColor("#ffffff"))
+    palette.setColor(QPalette.ColorRole.AlternateBase, QColor("#f4f5f7"))
+    palette.setColor(QPalette.ColorRole.Text, QColor("#1f2430"))
+    palette.setColor(QPalette.ColorRole.Button, QColor("#ffffff"))
+    palette.setColor(QPalette.ColorRole.ButtonText, QColor("#1f2430"))
+    palette.setColor(QPalette.ColorRole.ToolTipBase, QColor("#ffffff"))
+    palette.setColor(QPalette.ColorRole.ToolTipText, QColor("#1f2430"))
+    palette.setColor(QPalette.ColorRole.Highlight, QColor("#2f6fed"))
+    palette.setColor(QPalette.ColorRole.HighlightedText, QColor("#ffffff"))
     app.setPalette(palette)
 
-    app.setStyleSheet(DARK_QSS)
+    app.setStyleSheet(LIGHT_QSS)
 
     window = MainWindow()
     window.show()

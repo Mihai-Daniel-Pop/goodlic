@@ -3,16 +3,7 @@ import pandas as pd
 
 
 class DataPreprocessor:
-    """
-    Builds a rich, stationary feature set from raw OHLCV bars, optionally
-    augmented with market-context features (SPY + VIX).
 
-    Targets:
-      - Classification: next-day direction (1 if next close > today)
-      - Regression:     next-day log-return
-    """
-
-    # Base features from the ticker itself
     BASE_FEATURES = [
         "Return_1d", "Return_5d", "Return_10d",
         "LogReturn_1d",
