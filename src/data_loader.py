@@ -5,7 +5,6 @@ import yfinance as yf
 
 
 class DataLoader:
-    """Downloads OHLCV for a single ticker. Caches CSVs in ./data."""
 
     def __init__(self, ticker, start_date, end_date, data_dir="data"):
         self.ticker = ticker
@@ -43,10 +42,7 @@ class DataLoader:
 
 
 class MarketContextLoader:
-    """
-    Fetches SPY (S&P 500 ETF) and ^VIX (volatility index) for the same range
-    so we can build market-context features.
-    """
+
 
     def __init__(self, start_date, end_date, data_dir="data"):
         self.start_date = start_date

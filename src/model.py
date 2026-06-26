@@ -13,7 +13,6 @@ from src.preprocessor import DataPreprocessor
 
 
 class PredictorAgent:
-    """Random Forest classifier with chronological split, scaling, walk-forward."""
 
     def __init__(self):
         self.model = None
@@ -39,7 +38,6 @@ class PredictorAgent:
         params.update(overrides)
         return RandomForestClassifier(**params)
 
-    # ---------- training ----------
 
     def train(self, X, y, tune=False, n_trials=25, verbose=True):
         if isinstance(X, pd.DataFrame):
@@ -76,7 +74,6 @@ class PredictorAgent:
         return {"accuracy": float(accuracy), "n_train": len(X_train), "n_test": len(X_test)}
 
     def walk_forward_score(self, X, y, n_splits=5, verbose=True):
-        """Run expanding-window walk-forward CV. Returns list of fold accuracies."""
         X_arr = np.asarray(X)
         y_arr = np.asarray(y)
         accs = []
@@ -126,7 +123,6 @@ class PredictorAgent:
             print(f"  best RF params: {study.best_params}  (cv acc {study.best_value:.4f})")
         return study.best_params
 
-    # ---------- inference ----------
 
     def _ensure_loaded(self):
         if self.model is not None:

@@ -13,7 +13,6 @@ from src.preprocessor import DataPreprocessor
 
 
 class XGBoostPredictor:
-    """XGBoost classifier with chronological split, scaling, class weighting, walk-forward."""
 
     def __init__(self):
         self.model = None
@@ -51,7 +50,6 @@ class XGBoostPredictor:
         params.update(overrides)
         return xgb.XGBClassifier(**params)
 
-    # ---------- training ----------
 
     def train(self, X, y, tune=False, n_trials=30, verbose=True):
         if isinstance(X, pd.DataFrame):
@@ -141,7 +139,6 @@ class XGBoostPredictor:
             print(f"  best XGB params: {study.best_params}  (cv acc {study.best_value:.4f})")
         return study.best_params
 
-    # ---------- inference ----------
 
     def _ensure_loaded(self):
         if self.model is not None:

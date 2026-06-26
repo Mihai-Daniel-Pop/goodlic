@@ -1,14 +1,4 @@
-"""
-Regression versions of the three models. Target is next-day log-return.
 
-Returned values from predict() are always log-returns. Convert to
-percentage via (exp(r) - 1) * 100.
-
-Each regressor exposes the same surface as its classification counterpart:
-    train(X, y) -> {'mae', 'rmse', 'directional_accuracy'}
-    walk_forward_score(X, y, n_splits=5) -> list of directional accuracies
-    predict(features) -> predicted log-return (float)
-"""
 
 import json
 import os
@@ -28,13 +18,11 @@ from src.preprocessor import DataPreprocessor
 
 
 def _directional_accuracy(y_true, y_pred):
-    """Fraction of test points where sign(prediction) == sign(actual)."""
     y_true = np.asarray(y_true)
     y_pred = np.asarray(y_pred)
     return float(((y_true >= 0) == (y_pred >= 0)).mean())
 
 
-# --------------------------- RF regressor ---------------------------
 
 class RFRegressorAgent:
     def __init__(self):
@@ -124,7 +112,6 @@ class RFRegressorAgent:
         return float(self.model.predict(X)[0])
 
 
-# --------------------------- XGB regressor ---------------------------
 
 class XGBoostRegressorPredictor:
     def __init__(self):
@@ -221,7 +208,6 @@ class XGBoostRegressorPredictor:
         return self.model.feature_importances_
 
 
-# --------------------------- LSTM regressor ---------------------------
 
 class _LSTMRegNetwork(nn.Module):
     def __init__(self, input_size, hidden_size=96, num_layers=2, dropout=0.3):
